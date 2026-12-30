@@ -38,8 +38,8 @@ android {
 
     defaultConfig {
         applicationId = "org.tmurakam.presentationtimer"
-        versionCode = 9
-        versionName = "2.1.3"
+        versionCode = 10
+        versionName = "3.0.0"
 
         minSdk = 24
         targetSdk = 37
