@@ -70,6 +70,7 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.8.0")
     implementation("androidx.preference:preference-ktx:1.2.1")
     implementation("androidx.constraintlayout:constraintlayout:2.2.2")
+    implementation("com.google.android.material:material:1.14.0")
 
     // Firebase
     implementation(platform("com.google.firebase:firebase-bom:35.3.0"))

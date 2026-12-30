@@ -27,35 +27,40 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/startStop"
-        android:layout_width="0dp"
-        android:layout_height="64dp"
+        style="@style/TimerButton"
         android:layout_marginStart="8dp"
-        android:layout_marginEnd="5dp"
+        android:layout_marginEnd="8dp"
         android:text="@string/start"
+        android:textColor="@color/button_start"
+        app:icon="@drawable/ic_play"
+        app:iconTint="@color/button_start"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/bell"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <ImageButton
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/bell"
-        android:layout_width="0dp"
-        android:layout_height="64dp"
-        android:layout_marginEnd="5dp"
+        style="@style/TimerButton"
+        android:layout_marginEnd="8dp"
         android:contentDescription="@string/bell"
-        android:scaleType="center"
-        android:src="@drawable/bell32"
+        app:icon="@drawable/bell32"
+        app:iconPadding="0dp"
+        app:iconSize="32dp"
+        app:iconTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/reset"
         app:layout_constraintStart_toEndOf="@+id/startStop" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/reset"
-        android:layout_width="0dp"
-        android:layout_height="64dp"
-        android:layout_marginEnd="5dp"
+        style="@style/TimerButton"
+        android:layout_marginEnd="4dp"
         android:text="@string/reset"
+        android:textColor="@color/button_reset"
+        app:icon="@drawable/ic_reset"
+        app:iconTint="@color/button_reset"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/config"
         app:layout_constraintStart_toEndOf="@+id/bell" />
@@ -63,9 +68,10 @@
     <ImageButton
         android:id="@+id/config"
         android:layout_width="wrap_content"
-        android:layout_height="64dp"
+        android:layout_height="@dimen/button_height"
         android:layout_marginEnd="8dp"
-        android:background="@null"
+        android:layout_marginBottom="8dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/preferences"
         android:src="@android:drawable/ic_menu_preferences"
         app:layout_constraintBottom_toBottomOf="parent"

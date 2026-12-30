@@ -48,6 +48,8 @@ View Binding を使用 (`buildFeatures.viewBinding = true`)。テーマは常に
 `Theme.AppCompat.NoActionBar` で、ツールバーが必要な画面はレイアウトに `Toolbar` を置く。
 全画面 edge-to-edge で、`EdgeToEdge.kt` の `enableDarkEdgeToEdge()` / `applySystemBarInsets()` を使う
 (ダイアログテーマの `TimeSetActivity` は対象外)。minSdk は 24 (Firebase Crashlytics の要件)。
+タイマー画面下部のボタンは iOS 版に合わせたカプセル型の `MaterialButton` で、Material3 テーマは
+`TimerButton` スタイルでボタンにだけ適用している (アプリのテーマは AppCompat のまま)。
 
 - **`MainActivity`** — タイマー画面。`TimerLogic` と `BellRinger` を保持し、UI を直接制御する
   (ボタンラベル、経過時間の閾値に応じたテキスト色、画面点灯維持フラグなど)。カウントアップ/

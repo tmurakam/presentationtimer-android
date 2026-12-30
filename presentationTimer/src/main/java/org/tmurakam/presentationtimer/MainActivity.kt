@@ -10,6 +10,7 @@ import android.os.Looper
 import android.view.View
 import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -191,13 +192,23 @@ class MainActivity : AppCompatActivity(), TimerCallback {
      */
     private fun updateUiStates() {
         if (!mTimerLogic.isTimerWorking) {
-            binding.startStop.setText(R.string.start)
+            updateStartStopButton(R.string.start, R.drawable.ic_play, R.color.button_start)
             binding.reset.isEnabled = true
             window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         } else {
-            binding.startStop.setText(R.string.pause)
+            updateStartStopButton(R.string.pause, R.drawable.ic_pause, R.color.button_pause)
             binding.reset.isEnabled = false
             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
+    }
+
+    private fun updateStartStopButton(textId: Int, iconId: Int, colorId: Int) {
+        val color = AppCompatResources.getColorStateList(this, colorId)
+        binding.startStop.apply {
+            setText(textId)
+            setIconResource(iconId)
+            setTextColor(color)
+            iconTint = color
         }
     }
 
