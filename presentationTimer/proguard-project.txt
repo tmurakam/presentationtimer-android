@@ -6,3 +6,7 @@
 
 # Crashlytics でスタックトレースを読めるようにする
 -keepattributes SourceFile, LineNumberTable
+
+# Play の公開前テスト (Robo テスト) のロボットは、同じ名前の Material クラスを持っていて
+# アプリより先に読み込まれる。R8 がフィールド名を変えると NoSuchFieldError で起動に失敗する。
+-keep class com.google.android.material.focus.** { *; }
