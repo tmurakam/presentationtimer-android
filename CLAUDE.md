@@ -5,7 +5,7 @@
 ## プロジェクト概要
 
 プレゼンタイマ (Presentation Timer) — プレゼン用のカウントアップ/カウントダウンタイマーを表示し、
-設定した最大3つの時刻でベル(音+バイブレーション)を鳴らす、シンプルな単一モジュールの Android アプリ (Kotlin)。
+3つの時刻でベル(音+バイブレーション)を鳴らす(時刻の組は名前付きの「セット」として複数保存できる。仕様は iOS 版 `../presentationtimer` に合わせる)、シンプルな単一モジュールの Android アプリ (Kotlin)。
 デフォルト文字列は英語で、日本語文字列は `values-ja/` にある。
 
 ## ビルド & よく使うコマンド
@@ -25,8 +25,8 @@ Java 17 が必要 (`.sdkmanrc` 参照、アプリモジュールでは `kotlin {
 `build.gradle` はプラグインバージョン (AGP, google-services, Crashlytics) を宣言するだけで、実際の
 アプリ設定は `presentationTimer/build.gradle.kts` にある。
 
-現状 `src/test` にテストはなく、`src/androidTest` にはアプリのロジックとは無関係な、ベンダリングした
-TimePicker ライブラリ由来の定型的なサンプルインストルメンテーションテストが1つあるだけ。
+JVM ユニットテストは `src/test` の `BellSetsTest` (セットの追加・削除・切り替え) のみ。`src/androidTest`
+(git 管理外) には定型的なサンプルがあるだけで、アプリロジックのテストではない。
 
 ### リリース署名
 
@@ -59,30 +59,22 @@ View Binding を使用 (`buildFeatures.viewBinding = true`)。テーマは常に
   1秒ごとに発火し、`TimerCallback` インターフェース (`onTimerUpdate`) 経由で通知する。
   状態の保存/復元 (`onSaveInstanceState`/`restoreInstanceState`) では経過秒数に加えて壁時計の
   タイムスタンプも保存し、バックグラウンド/回転で失われた時間を補正して経過時間に反映する。
-- **`Prefs`** — `SharedPreferences` (`<package>_preferences` ファイル、旧 `PreferenceActivity` の
-  デフォルトに準拠) の薄いラッパー。3つのベル時刻(秒単位)、カウントダウンモードで「終了時刻」
-  として扱うベル番号、バイブレーション設定の ON/OFF を保持する。
+- **`BellSet`** / **`BellSets`** — 名前・3つのベル時刻(秒)・終了時刻のベル番号を持つセットと、
+  その一覧+使用中の位置。追加・削除・切り替えの規則はここにある (Android に依存しない)。
+- **`Prefs`** — `SharedPreferences` (`<package>_preferences` ファイル) の薄いラッパー。セットは
+  `bellSets` (JSON) と `currentBellSet` に保存する。未保存なら 2.1.x までのキー
+  (`bell1Time` 等, `countDownTarget`) から「セット 1」を作る。
 - **`BellRinger`** — 3つの `MediaPlayer` インスタンス (`R.raw.bell1..3`) とバイブレーションパターンを
   保持し、ベル番号 0-2 でインデックスする。
-- **`PrefActivity`** / **`PrefFragment`** — 設定画面 (`androidx.preference` の
-  `PreferenceFragmentCompat`)。バイブレーション設定は `CheckBoxPreference` がデフォルトの
-  SharedPreferences (`Prefs` と同じファイル) に直接保存する。各ベル時刻の行から
-  `TimeSetActivity` を起動してそのベルの時刻を編集する。
-- **`TimeSetActivity`** — ダイアログテーマの Activity。ベンダリングした `TimePicker` (下記参照) を
-  ラップして、1つのベルの時:分:秒を編集し、必要に応じてカウントダウンの終了時刻として設定する。
+- **`PrefActivity`** — 設定画面の入れ物。中身の Fragment は次の2つ (`androidx.preference`)。
+  - **`PrefFragment`** — 表示/バイブの設定、セット一覧 (丸を押して切り替え)、情報画面への行。
+  - **`BellSetFragment`** — セットの名前、ベル時刻、終了時刻の旗、削除。
+  タイマーの動作中はセットの切り替えと使用中セットの削除ができないので、`MainActivity` から
+  `EXTRA_TIMER_RUNNING` を渡す。左端に押せるアイコンがある行は `IconButtonPreference`。
+- **`TimeDialogFragment`** — 時:分:秒を `NumberPicker` で設定するダイアログ。
 - **`InfoActivity`** — バージョン、ヘルプリンク、プライバシーポリシーリンクなどの About/ヘルプ画面。
-
-### ベンダリングされたサードパーティコード
-
-`com.ikovac.timepickerwithseconds.view.TimePicker`
-(`src/main/java/com/ikovac/timepickerwithseconds/` 配下) は、標準の Android `TimePicker` に
-秒フィールドを追加するための小さなサードパーティ製 TimePicker ライブラリで、Gradle 依存関係
-ではなくソースツリーに直接コピーされている。サードパーティコードとして扱い、無関係なリファクタ
-リングは避けること。また `androidTest` に付随する `ExampleInstrumentedTest` は定型的なサンプルで
-あり、アプリロジックの実際のテストではない点に注意。
 
 ### ベル番号の付け方の慣習
 
-ベル番号は `Prefs` や UI 向け API では 1始まり (`kind`/`i+1`) だが、`BellRinger` では
-0始まり (配列インデックス `n`) になっている。呼び出し側 (例: `MainActivity.onTimerOnMainThread`)
-での `+1`/`-1` の変換に注意すること。
+ベル番号は UI では 1始まり (`BellSet.target` も同じ) だが、`BellSet.times` と `BellRinger` は
+0始まり (配列インデックス) になっている。変換に注意すること。

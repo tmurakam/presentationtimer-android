@@ -2,25 +2,45 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <PreferenceCategory
+        android:title="@string/display"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="showsBellTimes"
+            android:title="@string/shows_bell_times"
+            app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="vibration"
+            android:title="@string/vibration"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="sets"
+        android:title="@string/bell_sets"
+        app:iconSpaceReserved="false"
+        app:orderingFromXml="false">
+
+        <Preference
+            android:icon="@drawable/ic_add"
+            android:key="addSet"
+            android:persistent="false"
+            android:title="@string/add_set" />
+    </PreferenceCategory>
+
     <Preference
-        android:key="_1bell"
-        android:title="@string/_1bell_time"
-        app:iconSpaceReserved="false" />
-    <Preference
-        android:key="_2bell"
-        android:title="@string/_2bells_time"
-        app:iconSpaceReserved="false" />
-    <Preference
-        android:key="_3bell"
-        android:title="@string/_3bells_time"
+        android:key="setsHint"
+        android:persistent="false"
+        android:selectable="false"
         app:iconSpaceReserved="false" />
 
-    <CheckBoxPreference
-        android:defaultValue="true"
-        android:key="vibration"
-        android:summaryOff="Off"
-        android:summaryOn="On"
-        android:title="@string/vibration"
+    <Preference
+        android:key="info"
+        android:persistent="false"
+        android:title="@string/info"
         app:iconSpaceReserved="false" />
 
 </PreferenceScreen>

@@ -11,7 +11,6 @@
         android:id="@+id/timeView"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginBottom="32dp"
         android:clickable="true"
         android:focusable="true"
         android:gravity="center_vertical|center_horizontal"
@@ -22,10 +21,26 @@
         app:autoSizeMaxTextSize="2000dp"
         app:autoSizeMinTextSize="10dp"
         app:autoSizeTextType="uniform"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bellTimes"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- 使っているセットの名前とベルの時刻 -->
+    <TextView
+        android:id="@+id/bellTimes"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginBottom="8dp"
+        android:gravity="center"
+        android:maxLines="2"
+        android:minHeight="40dp"
+        android:textColor="#aaa"
+        android:textSize="18sp"
+        app:layout_constraintBottom_toTopOf="@id/startStop"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/startStop"

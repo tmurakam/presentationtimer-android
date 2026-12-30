@@ -7,12 +7,7 @@
     <string name="reset">Reset</string>
     <string name="use_as_end_time">Use as presentation end time</string>
     <string name="help_url">http://apps.tmurakam.org/presentationTimer/index.en.html</string>
-    <string name="_1bell_time">1 bell time</string>
-    <string name="_2bells_time">2 bells time</string>
-    <string name="_3bells_time">3 bells time</string>
     <string name="preferences">Preferences</string>
-    <string name="help">Help</string>
-    <string name="end_time">End time</string>
     <string name="hours">hours</string>
     <string name="minutes">minutes</string>
     <string name="seconds">seconds</string>
@@ -23,5 +18,20 @@
     <string name="privacy_policy">Privacy Policy</string>
     <string name="bell">Bell</string>
     <string name="copyright" translatable="false">Copyright (C) 2008-2026,\nTakuya Murakami</string>
+    <string name="default_set_name">Set %d</string>
+    <string name="display">Display</string>
+    <string name="shows_bell_times">Show bell times on the main screen</string>
+    <string name="bell_sets">Bell Sets</string>
+    <string name="add_set">Add Set</string>
+    <string name="edit_set">Edit Set</string>
+    <string name="delete_set">Delete Set</string>
+    <string name="use_this_set">Use this set</string>
+    <string name="switch_sets_hint">Tap a circle to switch sets.</string>
+    <string name="cannot_switch_while_running">You can\'t switch sets while the timer is running.</string>
+    <string name="name">Name</string>
+    <string name="bell_times">Bell Times</string>
+    <string name="bell_number">Bell %d</string>
+    <string name="end_time_hint">Tap a flag to set the presentation end time.</string>
+    <string name="info">Info</string>
 
 </resources>
