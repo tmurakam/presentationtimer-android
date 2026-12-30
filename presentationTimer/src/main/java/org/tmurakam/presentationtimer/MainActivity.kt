@@ -1,8 +1,6 @@
 package org.tmurakam.presentationtimer
 
 //import com.google.firebase.analytics.FirebaseAnalytics
-import android.app.ActionBar
-import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
 import android.media.AudioManager
@@ -11,19 +9,20 @@ import android.os.Handler
 import android.os.Looper
 import android.view.View
 import android.view.WindowManager
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
-import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import org.tmurakam.presentationtimer.TimerLogic.TimerCallback
 import org.tmurakam.presentationtimer.databinding.MainBinding
 import androidx.core.graphics.toColorInt
+import java.util.Locale
 
 /**
  * メインアクティビティ
  */
-class MainActivity : Activity(), TimerCallback {
+class MainActivity : AppCompatActivity(), TimerCallback {
     companion object {
         private val TAG = MainActivity::class.java.simpleName
         private const val KEY_IS_COUNTDOWN = "isCountDown"
@@ -46,12 +45,9 @@ class MainActivity : Activity(), TimerCallback {
     private val mTimerLogic = TimerLogic(this)
 
     /** タイマハンドラ  */
-    private val mHandler = Handler(Looper.myLooper()!!)
+    private val mHandler = Handler(Looper.getMainLooper())
 
     private lateinit var mBellRinger: BellRinger
-
-    /** ActionBar  */
-    private var mActionBar: ActionBar? = null
 
     /** Called when the activity is first created.  */
     public override fun onCreate(savedInstanceState: Bundle?) {
@@ -66,11 +62,8 @@ class MainActivity : Activity(), TimerCallback {
         // Firebase Analytics
         //FirebaseAnalytics.getInstance(this)
 
-        mActionBar = actionBar
-        mActionBar?.hide()
-
         // Edge-to-edge 有効化
-        WindowCompat.setDecorFitsSystemWindows(window, false)
+        enableDarkEdgeToEdge()
 
         // View Binding
         binding = MainBinding.inflate(layoutInflater)
@@ -83,10 +76,12 @@ class MainActivity : Activity(), TimerCallback {
             systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         }
 
-        // ナビゲーションバー分のパディングを追加
+        // ナビゲーションバー、ディスプレイカットアウト分のパディングを追加
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
-            val navBar = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
-            v.setPadding(0, 0, 0, navBar.bottom)
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.navigationBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
         }
 
@@ -105,9 +100,10 @@ class MainActivity : Activity(), TimerCallback {
         updateUiStates()
     }
 
-    public override fun onSaveInstanceState(st: Bundle) {
-        st.putBoolean(KEY_IS_COUNTDOWN, mIsCountDown)
-        mTimerLogic.onSaveInstanceState(st)
+    public override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(KEY_IS_COUNTDOWN, mIsCountDown)
+        mTimerLogic.onSaveInstanceState(outState)
     }
 
     private fun restoreInstanceState(st: Bundle) {
@@ -241,7 +237,7 @@ class MainActivity : Activity(), TimerCallback {
     private fun timeText(n: Int): String {
         val min = n / 60
         val sec = n % 60
-        return String.format("%02d:%02d", min, sec)
+        return String.format(Locale.getDefault(), "%02d:%02d", min, sec)
     }
 
     private fun onClickConfig(v: View?) {

@@ -1,14 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <PreferenceScreen android:title="@string/_1bell_time" android:key="_1bell"/>
-    <PreferenceScreen android:title="@string/_2bells_time" android:key="_2bell"/>
-    <PreferenceScreen android:title="@string/_3bells_time" android:key="_3bell"/>
+    <Preference
+        android:key="_1bell"
+        android:title="@string/_1bell_time"
+        app:iconSpaceReserved="false" />
+    <Preference
+        android:key="_2bell"
+        android:title="@string/_2bells_time"
+        app:iconSpaceReserved="false" />
+    <Preference
+        android:key="_3bell"
+        android:title="@string/_3bells_time"
+        app:iconSpaceReserved="false" />
 
-
-    <CheckBoxPreference android:title="@string/vibration" android:key="vibration" android:summaryOn="On" android:summaryOff="Off"/>
-
-    <!-- spacer for ads -->
-    <Preference android:selectable="false" android:layout="@layout/preference_ads"/>
+    <CheckBoxPreference
+        android:defaultValue="true"
+        android:key="vibration"
+        android:summaryOff="Off"
+        android:summaryOn="On"
+        android:title="@string/vibration"
+        app:iconSpaceReserved="false" />
 
 </PreferenceScreen>

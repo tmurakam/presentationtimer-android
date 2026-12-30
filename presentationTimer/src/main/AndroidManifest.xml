@@ -1,14 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <supports-screens
-        android:anyDensity="true"
-        android:smallScreens="true"
-        android:normalScreens="true"
-        android:largeScreens="true"
-        android:xlargeScreens="true"
-        android:resizeable="true" />
-
     <uses-permission android:name="android.permission.VIBRATE"/>
 
     <uses-permission android:name="android.permission.INTERNET"/>
@@ -20,19 +12,6 @@
         android:label="@string/app_name"
         android:theme="@style/AppTheme"
         android:allowBackup="true">
-
-        <!-- android:theme="@android:style/Theme.DeviceDefault" -->
-
-        <!--This meta-data tag is required to use Google Play Services.-->
-        <meta-data
-            android:name="com.google.android.gms.version"
-            android:value="@integer/google_play_services_version" />
-
-        <!-- Fabric -->
-        <meta-data
-            android:name="io.fabric.ApiKey"
-            android:value="532ecad9ca165fccdfe2d04c731d6b7449375147"
-            />
 
         <activity
             android:name=".MainActivity"
@@ -51,20 +30,10 @@
 
         <activity
             android:name=".TimeSetActivity"
-            android:label="Set time"
+            android:label="@string/set_time"
             android:theme="@style/MyDialog" />
 
         <activity android:name=".InfoActivity" />
-
-        <!-- AdMob -->
-        <!--
-        <activity android:name="com.google.android.gms.ads.AdActivity"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
-            android:theme="@android:style/Theme.Translucent" />
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-4621925249922081~4118251109" />
-        -->
 
     </application>
 

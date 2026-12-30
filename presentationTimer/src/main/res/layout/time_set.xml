@@ -2,8 +2,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical"
-    android:layout_width="fill_parent"
-    android:layout_height="fill_parent"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
     android:gravity="top|center_horizontal">
 
     <com.ikovac.timepickerwithseconds.view.TimePicker
@@ -32,17 +32,15 @@
         android:layout_margin="0sp">
 
         <Button
-            android:id="@+id/Button02"
+            android:id="@+id/ButtonCancel"
             android:layout_width="120sp"
             android:layout_height="wrap_content"
-            android:onClick="onClickCancel"
-            android:text="Cancel" />
+            android:text="@android:string/cancel" />
 
         <Button
-            android:id="@+id/Button01"
+            android:id="@+id/ButtonOk"
             android:layout_width="120sp"
             android:layout_height="wrap_content"
-            android:onClick="onClickOk"
-            android:text="OK" />
+            android:text="@android:string/ok" />
     </LinearLayout>
 </LinearLayout>

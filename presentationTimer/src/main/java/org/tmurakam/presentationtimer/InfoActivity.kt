@@ -1,26 +1,33 @@
 package org.tmurakam.presentationtimer
 
-import android.app.Activity
 import android.os.Bundle
 import android.content.pm.PackageManager
 import android.content.Intent
 import android.content.pm.PackageInfo
-import android.net.Uri
 import android.os.Build
-import android.view.View
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.net.toUri
 import org.tmurakam.presentationtimer.databinding.InfoBinding
 
-class InfoActivity : Activity() {
+class InfoActivity : AppCompatActivity() {
     private lateinit var binding: InfoBinding
 
     public override fun onCreate(savedInstanceState: Bundle?) {
+        enableDarkEdgeToEdge()
         super.onCreate(savedInstanceState)
 
         binding = InfoBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applySystemBarInsets(binding.root)
+        setSupportActionBar(binding.toolbar)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         binding.TextAppName.setText(R.string.app_name)
-        binding.TextVersion.text = String.format("Version %s", getVersion())
+        binding.TextVersion.text = getString(R.string.version, getVersion())
+        binding.ButtonHelp.setOnClickListener { openBrowser(getString(R.string.help_url)) }
+        binding.ButtonPrivacyPolicy.setOnClickListener {
+            openBrowser("https://apps.tmurakam.org/privacy_policy.html")
+        }
     }
 
     private fun getVersion(): String {
@@ -39,17 +46,12 @@ class InfoActivity : Activity() {
         return version
     }
 
-    fun onClickHelp(v: View?) {
-        val url = resources.getString(R.string.help_url)
-        openBrowser(url)
+    override fun onSupportNavigateUp(): Boolean {
+        finish()
+        return true
     }
 
     private fun openBrowser(url: String) {
-        val i = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-        startActivity(i)
-    }
-
-    fun onClickPrivacyPolicy(v: View?) {
-        openBrowser("http://apps.tmurakam.org/privacy_policy.html")
+        startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
     }
 }

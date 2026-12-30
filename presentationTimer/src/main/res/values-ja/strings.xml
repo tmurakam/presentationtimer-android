@@ -17,5 +17,10 @@
     <string name="minutes">分</string>
     <string name="seconds">秒</string>
     <string name="vibration">バイブレーション</string>
+    <string name="set_time">時間設定</string>
+    <string name="version">Version %s</string>
+    <string name="show_help">ブラウザでヘルプを表示</string>
+    <string name="privacy_policy">プライバシーポリシー</string>
+    <string name="bell">ベル</string>
 
 </resources>
