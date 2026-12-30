@@ -3,10 +3,14 @@ package org.tmurakam.presentationtimer
 //import com.google.firebase.analytics.FirebaseAnalytics
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.Typeface
 import android.media.AudioManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.text.SpannableStringBuilder
+import android.text.style.ForegroundColorSpan
+import android.text.style.StyleSpan
 import android.view.View
 import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
@@ -18,7 +22,8 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics
 import org.tmurakam.presentationtimer.TimerLogic.TimerCallback
 import org.tmurakam.presentationtimer.databinding.MainBinding
 import androidx.core.graphics.toColorInt
-import java.util.Locale
+import androidx.core.text.inSpans
+import androidx.core.view.isVisible
 
 /**
  * メインアクティビティ
@@ -95,6 +100,9 @@ class MainActivity : AppCompatActivity(), TimerCallback {
         binding.reset.setOnClickListener { v -> onClickReset(v) }
         binding.config.setOnClickListener { v -> onClickConfig(v) }
         binding.timeView.setOnClickListener { onClickTime(it) }
+        binding.bellTimes.setOnClickListener { onClickConfig(it) }
+        // ベルの時刻は、時刻の数字のすぐ下に寄せる
+        binding.root.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> moveBellTimes() }
 
         savedInstanceState?.let { restoreInstanceState(it) }
         updateTimeLabel()
@@ -115,6 +123,7 @@ class MainActivity : AppCompatActivity(), TimerCallback {
     public override fun onResume() {
         super.onResume()
         updateTimeLabel()
+        updateBellTimes()
     }
 
     public override fun onDestroy() {
@@ -174,8 +183,9 @@ class MainActivity : AppCompatActivity(), TimerCallback {
     private fun onTimerOnMainThread() {
         val currentTime = mTimerLogic.currentTime()
 
-        for (i in 0..2) {
-            if (currentTime == mPrefs.getBellTime(i + 1)) {
+        val times = mPrefs.bellSets.current.times
+        for (i in times.indices) {
+            if (currentTime == times[i]) {
                 mBellRinger.ringBell(i)
                 if (mPrefs.vibration) {
                     mBellRinger.vibrate(i)
@@ -218,24 +228,25 @@ class MainActivity : AppCompatActivity(), TimerCallback {
     private fun updateTimeLabel() {
         val currentTime = mTimerLogic.currentTime()
 
+        val set = mPrefs.bellSets.current
         var t: Int
         if (!mIsCountDown) {
             t = currentTime
         } else {
-            val target = mPrefs.getBellTime(mPrefs.countDownTarget)
+            val target = set.times[set.target - 1]
             t = target - currentTime
             if (t < 0) t = -t
         }
         binding.timeView.text = timeText(t)
 
         val col: Int = when {
-            currentTime >= mPrefs.getBellTime(3) -> {
+            currentTime >= set.times[2] -> {
                 COLOR_T3
             }
-            currentTime >= mPrefs.getBellTime(2) -> {
+            currentTime >= set.times[1] -> {
                 COLOR_T2
             }
-            currentTime >= mPrefs.getBellTime(1) -> {
+            currentTime >= set.times[0] -> {
                 COLOR_T1
             }
             else -> {
@@ -245,14 +256,36 @@ class MainActivity : AppCompatActivity(), TimerCallback {
         binding.timeView.setTextColor(col)
     }
 
-    private fun timeText(n: Int): String {
-        val min = n / 60
-        val sec = n % 60
-        return String.format(Locale.getDefault(), "%02d:%02d", min, sec)
+    /** 使っているセットの名前と、ベルの時刻を表示する */
+    private fun updateBellTimes() {
+        binding.bellTimes.isVisible = mPrefs.showsBellTimes
+
+        val bellSets = mPrefs.bellSets
+        val text = SpannableStringBuilder()
+        // セットが 1 つだけなら、名前は出さない
+        if (bellSets.sets.size > 1) {
+            text.append(bellSets.current.name).append("   ")
+        }
+        // ベルの時刻は、そのベルを過ぎた後の数字と同じ色にする
+        bellSets.current.times.zip(listOf(COLOR_T1, COLOR_T2, COLOR_T3)).forEachIndexed { i, (time, color) ->
+            if (i > 0) text.append("   ")
+            text.inSpans(ForegroundColorSpan(color), StyleSpan(Typeface.BOLD)) { append(timeText(time)) }
+        }
+        binding.bellTimes.text = text
+    }
+
+    private fun moveBellTimes() {
+        val time = binding.timeView
+        val summary = binding.bellTimes
+        if (time.layout == null) return
+        val gap = (24 * resources.displayMetrics.density).toInt()
+        val wanted = time.top + time.baseline + gap
+        summary.translationY = minOf(wanted - summary.top, 0).toFloat()
     }
 
     private fun onClickConfig(v: View?) {
         val intent = Intent(this, PrefActivity::class.java)
+            .putExtra(PrefActivity.EXTRA_TIMER_RUNNING, mTimerLogic.isTimerWorking)
         startActivity(intent)
     }
 }

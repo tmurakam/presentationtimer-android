@@ -7,12 +7,7 @@
     <string name="reset">リセット</string>
     <string name="use_as_end_time">プレゼン終了時刻として使用</string>
     <string name="help_url">http://apps.tmurakam.org/presentationTimer/index.html</string>
-    <string name="_1bell_time">1鈴時間</string>
-    <string name="_2bells_time">2鈴時間</string>
-    <string name="_3bells_time">3鈴時間</string>
     <string name="preferences">設定</string>
-    <string name="help">ヘルプ</string>
-    <string name="end_time">終了時刻</string>
     <string name="hours">時間</string>
     <string name="minutes">分</string>
     <string name="seconds">秒</string>
@@ -22,5 +17,20 @@
     <string name="show_help">ブラウザでヘルプを表示</string>
     <string name="privacy_policy">プライバシーポリシー</string>
     <string name="bell">ベル</string>
+    <string name="default_set_name">セット %d</string>
+    <string name="display">表示</string>
+    <string name="shows_bell_times">メイン画面にベルの時刻を表示</string>
+    <string name="bell_sets">ベルのセット</string>
+    <string name="add_set">セットを追加</string>
+    <string name="edit_set">セットを編集</string>
+    <string name="delete_set">セットを削除</string>
+    <string name="use_this_set">このセットを使う</string>
+    <string name="switch_sets_hint">丸を押すと、セットを切り替えられます。</string>
+    <string name="cannot_switch_while_running">タイマーの動作中は、セットを切り替えられません。</string>
+    <string name="name">名前</string>
+    <string name="bell_times">ベルの時刻</string>
+    <string name="bell_number">%d 回目</string>
+    <string name="end_time_hint">旗を押すと、プレゼン終了時刻を変えられます。</string>
+    <string name="info">情報</string>
 
 </resources>

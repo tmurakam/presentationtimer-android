@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <EditTextPreference
+        android:dialogTitle="@string/name"
+        android:key="name"
+        android:persistent="false"
+        android:title="@string/name"
+        app:iconSpaceReserved="false" />
+
+    <PreferenceCategory
+        android:key="times"
+        android:title="@string/bell_times"
+        app:iconSpaceReserved="false" />
+
+    <Preference
+        android:persistent="false"
+        android:selectable="false"
+        android:summary="@string/end_time_hint"
+        app:iconSpaceReserved="false" />
+
+    <Preference
+        android:key="delete"
+        android:persistent="false"
+        app:iconSpaceReserved="false" />
+
+</PreferenceScreen>
