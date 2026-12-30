@@ -6,7 +6,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#000">
-    <!--android:layout_marginBottom="?android:attr/actionBarSize"-->
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/timeView"
@@ -18,7 +17,7 @@
         android:gravity="center_vertical|center_horizontal"
         android:includeFontPadding="false"
         android:maxLines="1"
-        android:text="00:00"
+        tools:text="00:00"
         android:textColor="#fff"
         app:autoSizeMaxTextSize="2000dp"
         app:autoSizeMinTextSize="10dp"
@@ -44,7 +43,7 @@
         android:layout_width="0dp"
         android:layout_height="64dp"
         android:layout_marginEnd="5dp"
-        android:contentDescription="bell"
+        android:contentDescription="@string/bell"
         android:scaleType="center"
         android:src="@drawable/bell32"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -67,7 +66,7 @@
         android:layout_height="64dp"
         android:layout_marginEnd="8dp"
         android:background="@null"
-        android:contentDescription="config"
+        android:contentDescription="@string/preferences"
         android:src="@android:drawable/ic_menu_preferences"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

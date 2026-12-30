@@ -43,8 +43,11 @@ TimePicker ライブラリ由来の定型的なサンプルインストルメン
 
 ## アーキテクチャ
 
-素の `Activity` ベースのアプリ (Fragment によるナビゲーションなし、Jetpack Compose なし、
-ViewModel/DI フレームワークなし)。View Binding を使用 (`buildFeatures.viewBinding = true`)。
+`AppCompatActivity` ベースのアプリ (Jetpack Compose なし、ViewModel/DI フレームワークなし)。
+View Binding を使用 (`buildFeatures.viewBinding = true`)。テーマは常にダークの
+`Theme.AppCompat.NoActionBar` で、ツールバーが必要な画面はレイアウトに `Toolbar` を置く。
+全画面 edge-to-edge で、`EdgeToEdge.kt` の `enableDarkEdgeToEdge()` / `applySystemBarInsets()` を使う
+(ダイアログテーマの `TimeSetActivity` は対象外)。minSdk は 24 (Firebase Crashlytics の要件)。
 
 - **`MainActivity`** — タイマー画面。`TimerLogic` と `BellRinger` を保持し、UI を直接制御する
   (ボタンラベル、経過時間の閾値に応じたテキスト色、画面点灯維持フラグなど)。カウントアップ/
@@ -59,8 +62,9 @@ ViewModel/DI フレームワークなし)。View Binding を使用 (`buildFeatur
   として扱うベル番号、バイブレーション設定の ON/OFF を保持する。
 - **`BellRinger`** — 3つの `MediaPlayer` インスタンス (`R.raw.bell1..3`) とバイブレーションパターンを
   保持し、ベル番号 0-2 でインデックスする。
-- **`PrefActivity`** — 設定画面。`androidx.preference` ではなく、非推奨の `android.preference.*` API
-  (`PreferenceActivity`/`CheckBoxPreference`) をいまだに使用している。各ベル時刻の行から
+- **`PrefActivity`** / **`PrefFragment`** — 設定画面 (`androidx.preference` の
+  `PreferenceFragmentCompat`)。バイブレーション設定は `CheckBoxPreference` がデフォルトの
+  SharedPreferences (`Prefs` と同じファイル) に直接保存する。各ベル時刻の行から
   `TimeSetActivity` を起動してそのベルの時刻を編集する。
 - **`TimeSetActivity`** — ダイアログテーマの Activity。ベンダリングした `TimePicker` (下記参照) を
   ラップして、1つのベルの時:分:秒を編集し、必要に応じてカウントダウンの終了時刻として設定する。

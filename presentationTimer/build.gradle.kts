@@ -28,6 +28,7 @@ android {
         release {
             //signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-project.txt"
@@ -40,7 +41,7 @@ android {
         versionCode = 9
         versionName = "2.1.3"
 
-        minSdk = 23
+        minSdk = 24
         targetSdk = 37
     }
 
@@ -64,18 +65,14 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 dependencies {
-    implementation("androidx.core:core-ktx:1.18.0")
-    implementation("androidx.fragment:fragment:1.8.9")
-    implementation("androidx.recyclerview:recyclerview:1.4.0")
-
-    implementation("androidx.appcompat:appcompat:1.7.1")
-    implementation("androidx.legacy:legacy-support-v4:1.0.0")
-    implementation("androidx.browser:browser:1.10.0")
-    implementation("androidx.media:media:1.7.1")
-    implementation("androidx.constraintlayout:constraintlayout:2.2.1")
+    implementation("androidx.core:core-ktx:1.20.0")
+    implementation("androidx.activity:activity-ktx:1.13.1")
+    implementation("androidx.appcompat:appcompat:1.8.0")
+    implementation("androidx.preference:preference-ktx:1.2.1")
+    implementation("androidx.constraintlayout:constraintlayout:2.2.2")
 
     // Firebase
-    implementation(platform("com.google.firebase:firebase-bom:34.12.0"))
+    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
     implementation("com.google.firebase:firebase-crashlytics")
 
     testImplementation("junit:junit:4.13.2")

@@ -1,16 +1,19 @@
 package org.tmurakam.presentationtimer
 
-import android.app.Activity
 import android.os.Bundle
-import android.view.View
-import android.widget.CheckBox
+import androidx.appcompat.app.AppCompatActivity
 import com.ikovac.timepickerwithseconds.view.TimePicker
 import org.tmurakam.presentationtimer.databinding.TimeSetBinding
 
 /**
  * 時刻設定 Activity
  */
-class TimeSetActivity : Activity() {
+class TimeSetActivity : AppCompatActivity() {
+    companion object {
+        /** 編集するベル番号(1-3) */
+        const val EXTRA_KIND = "kind"
+    }
+
     private var mKind = 0
     private lateinit var binding: TimeSetBinding
     private lateinit var mPrefs: Prefs
@@ -24,7 +27,7 @@ class TimeSetActivity : Activity() {
         val view = binding.root
         setContentView(view)
 
-        mKind = intent.getIntExtra("kind", 1)
+        mKind = intent.getIntExtra(EXTRA_KIND, 1)
 
         val time = mPrefs.getBellTime(mKind)
         val hour = time / 3600
@@ -38,9 +41,12 @@ class TimeSetActivity : Activity() {
         timePicker.setCurrentSecond(sec)
 
         binding.CheckUseAsEndTime.isChecked = mKind == mPrefs.countDownTarget
+
+        binding.ButtonOk.setOnClickListener { onClickOk() }
+        binding.ButtonCancel.setOnClickListener { finish() }
     }
 
-    fun onClickOk(v: View?) {
+    private fun onClickOk() {
         val timePicker = binding.TimePicker
         val hour = timePicker.currentHour
         val min = timePicker.currentMinute
@@ -50,10 +56,6 @@ class TimeSetActivity : Activity() {
         if (binding.CheckUseAsEndTime.isChecked) {
             mPrefs.countDownTarget = mKind
         }
-        finish()
-    }
-
-    fun onClickCancel(v: View?) {
         finish()
     }
 }

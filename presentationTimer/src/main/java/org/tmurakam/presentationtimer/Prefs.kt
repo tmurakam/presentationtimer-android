@@ -2,6 +2,7 @@ package org.tmurakam.presentationtimer
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.core.content.edit
 
 /**
  * プリファレンス
@@ -38,9 +39,7 @@ class Prefs(context: Context) {
      * @param secs
      */
     fun setBellTime(kind: Int, secs: Int) {
-        val editor = mSharedPrefs.edit()
-        editor.putInt("bell" + kind + "Time", secs)
-        editor.apply()
+        mSharedPrefs.edit { putInt("bell" + kind + "Time", secs) }
     }
 
     /**
@@ -49,19 +48,12 @@ class Prefs(context: Context) {
     var countDownTarget: Int
         get() = mSharedPrefs.getInt("countDownTarget", 2)
         set(kind) {
-            val editor = mSharedPrefs.edit()
-            editor.putInt("countDownTarget", kind)
-            editor.apply()
+            mSharedPrefs.edit { putInt("countDownTarget", kind) }
         }
 
     /**
-     * バイブレーションオプション
+     * バイブレーションオプション (設定画面の CheckBoxPreference が書き込む)
      */
-    var vibration: Boolean
+    val vibration: Boolean
         get() = mSharedPrefs.getBoolean("vibration", true)
-        set(on) {
-            val editor = mSharedPrefs.edit()
-            editor.putBoolean("vibration", on)
-            editor.apply()
-        }
 }
